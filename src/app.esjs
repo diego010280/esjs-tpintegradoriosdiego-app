@@ -1,22 +1,60 @@
-importar { Terminal } desde '@es-js/terminal'
+importar { Terminal } desde "@es-js/terminal"
+importar { obtenerJson } desde "https://desarrollo-aplicaciones.vercel.app/2024/code/obtener-json.js"
+importar { validarSecreto } desde "https://desarrollo-aplicaciones.vercel.app/2024/code/validar-secreto.js"
 
 asincrono funcion inicio() {
-	Terminal.limpiar()
+  Terminal.escribir("Hola! Ingresa la palabra secreta:")
 
-	Terminal.escribir('Ingresa un valor:')
+  var secreto = esperar Terminal.leer()
 
-	const resultado = esperar Terminal.leer()
+  var dni = "27502248" // Ingresa tu DNI aquí 👈
 
-	Terminal.escribir({
-		Resultado: resultado,
-		Tipo: tipoDe resultado,
-	})
+  si (esperar validarSecreto(dni, secreto)) {
+    esperar mostrarCotizacion()
+  } sino {
+    Terminal.escribir("Palabra secreta inválida")
+  }
 
-	Terminal.escribir('Presiona ENTER para volver a iniciar')
+  Terminal.escribir("Presiona ENTER para volver a ingresar")
 
-	esperar Terminal.leerEnter()
+  esperar Terminal.leerEnter()
 
-	esperar inicio()
+  Terminal.limpiar()
+
+  inicio()
+}
+
+asincrono funcion mostrarCotizacion() {
+  // Escribe tu código aquí 👈
+  const dolarBlue = esperar obtenerJson('https://dolarapi.com/v1/dolares/blue')
+  const compra=dolarBlue.compra
+  const venta=dolarBlue.venta
+  const fechaactual= dolarBlue.fechaActualizacion
+  const fecha = new Date(fechaactual);
+  const formatonuevafecha= fecha.toLocaleString("es-AR", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZone: "America/Argentina/Buenos_Aires"
+})
+
+  const promedio= (compra + venta)/2
+
+  Terminal.escribir("Cargando...")
+  Terminal.escribir("***********COTIZACIÓN DOLAR BLUE************")
+  Terminal.escribir("    Compra                     Venta")  
+  Terminal.escribir("    $"+compra+"                      $"+venta)
+  Terminal.escribir("")
+  Terminal.escribir("               Promedio             ")
+  Terminal.escribir("                $"+promedio)
+  Terminal.escribir("")
+  Terminal.escribir("           Fecha de Cotización")
+  Terminal.escribir("        "+formatonuevafecha)
+  
+  Terminal.escribir("********************************************")
 }
 
 inicio()
